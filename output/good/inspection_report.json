@@ -1,0 +1,100 @@
+{
+  "timestamp": "2026-06-13T10:19:21.625696",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "accuracy": 100.0,
+  "threshold": 25.0,
+  "results": [
+    {
+      "filename": "good_gear_01.jpg",
+      "verdict": "PASS",
+      "solidity": 0.9014,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 65685.0,
+      "annotated_path": "output/good/result_good_gear_01.jpg"
+    },
+    {
+      "filename": "good_gear_02.jpg",
+      "verdict": "PASS",
+      "solidity": 0.9015,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 66675.0,
+      "annotated_path": "output/good/result_good_gear_02.jpg"
+    },
+    {
+      "filename": "good_gear_03.jpg",
+      "verdict": "PASS",
+      "solidity": 0.901,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 67622.0,
+      "annotated_path": "output/good/result_good_gear_03.jpg"
+    },
+    {
+      "filename": "good_gear_04.jpg",
+      "verdict": "PASS",
+      "solidity": 0.8997,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 68412.0,
+      "annotated_path": "output/good/result_good_gear_04.jpg"
+    },
+    {
+      "filename": "good_gear_05.jpg",
+      "verdict": "PASS",
+      "solidity": 0.9015,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 65687.0,
+      "annotated_path": "output/good/result_good_gear_05.jpg"
+    },
+    {
+      "filename": "good_gear_06.jpg",
+      "verdict": "PASS",
+      "solidity": 0.9015,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 66675.0,
+      "annotated_path": "output/good/result_good_gear_06.jpg"
+    },
+    {
+      "filename": "good_gear_07.jpg",
+      "verdict": "PASS",
+      "solidity": 0.9011,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 67626.0,
+      "annotated_path": "output/good/result_good_gear_07.jpg"
+    },
+    {
+      "filename": "good_gear_08.jpg",
+      "verdict": "PASS",
+      "solidity": 0.8997,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 68415.0,
+      "annotated_path": "output/good/result_good_gear_08.jpg"
+    },
+    {
+      "filename": "good_gear_09.jpg",
+      "verdict": "PASS",
+      "solidity": 0.9015,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 65690.0,
+      "annotated_path": "output/good/result_good_gear_09.jpg"
+    },
+    {
+      "filename": "good_gear_10.jpg",
+      "verdict": "PASS",
+      "solidity": 0.9016,
+      "defect_count": 0,
+      "defects": [],
+      "contour_area": 66680.0,
+      "annotated_path": "output/good/result_good_gear_10.jpg"
+    }
+  ]
+}

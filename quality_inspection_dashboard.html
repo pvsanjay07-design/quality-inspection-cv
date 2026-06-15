@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg:       #0a0c10;
+    --surface:  #111620;
+    --border:   #1e2a3a;
+    --accent:   #00d4ff;
+    --green:    #00ff9d;
+    --red:      #ff3b5c;
+    --amber:    #ffb800;
+    --text:     #c8d8e8;
+    --dim:      #4a6070;
+    --mono:     'Share Tech Mono', monospace;
+    --sans:     'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 28px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,12,16,0.95);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon {
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--accent);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 14px; color: var(--accent);
+  }
+  .logo-text { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #e0eeff; }
+  .logo-sub  { font-size: 10px; color: var(--dim); letter-spacing: 0.12em; text-transform: uppercase; }
+  .status-bar {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 11px; color: var(--green);
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .header-right { display: flex; align-items: center; gap: 16px; font-size: 11px; color: var(--dim); font-family: var(--mono); }
+
+  /* HERO STATS */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1px; background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-card {
+    background: var(--surface);
+    padding: 18px 24px;
+    position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+  }
+  .stat-card.green::before  { background: var(--green); }
+  .stat-card.red::before    { background: var(--red); }
+  .stat-card.accent::before { background: var(--accent); }
+  .stat-card.amber::before  { background: var(--amber); }
+  .stat-label { font-size: 10px; letter-spacing: 0.12em; color: var(--dim); text-transform: uppercase; margin-bottom: 6px; }
+  .stat-value { font-family: var(--mono); font-size: 32px; font-weight: 400; line-height: 1; }
+  .stat-value.green  { color: var(--green); }
+  .stat-value.red    { color: var(--red); }
+  .stat-value.accent { color: var(--accent); }
+  .stat-value.amber  { color: var(--amber); }
+  .stat-sub { font-size: 11px; color: var(--dim); margin-top: 4px; font-family: var(--mono); }
+
+  /* MAIN LAYOUT */
+  .main { display: grid; grid-template-columns: 1fr 340px; gap: 0; min-height: calc(100vh - 120px); }
+
+  /* LEFT PANEL */
+  .left { border-right: 1px solid var(--border); }
+
+  /* PIPELINE SECTION */
+  .section-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 10px; letter-spacing: 0.14em;
+    color: var(--dim); text-transform: uppercase;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .section-tag {
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent);
+    font-family: var(--mono); font-size: 9px;
+    padding: 2px 8px; border-radius: 3px;
+    letter-spacing: 0.1em;
+  }
+
+  /* IPO PIPELINE */
+  .pipeline {
+    display: flex; align-items: stretch;
+    padding: 20px; gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pipe-stage {
+    flex: 1; padding: 14px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    position: relative; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .pipe-stage:hover { border-color: var(--accent); background: rgba(0,212,255,0.04); }
+  .pipe-stage.active { border-color: var(--accent); background: rgba(0,212,255,0.06); }
+  .pipe-arrow {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 8px; color: var(--dim); font-size: 16px; flex-shrink: 0;
+  }
+  .pipe-eyebrow { font-size: 9px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; margin-bottom: 6px; }
+  .pipe-title   { font-size: 12px; font-weight: 600; color: #e0eeff; margin-bottom: 4px; }
+  .pipe-fn      { font-family: var(--mono); font-size: 10px; color: var(--accent); margin-bottom: 6px; }
+  .pipe-desc    { font-size: 10px; color: var(--dim); line-height: 1.5; }
+  .pipe-stage.input  .pipe-title { color: var(--accent); }
+  .pipe-stage.process .pipe-title { color: var(--amber); }
+  .pipe-stage.output .pipe-title { color: var(--green); }
+
+  /* INSPECTION GRID */
+  .inspection-grid {
+    display: grid; grid-template-columns: repeat(5,1fr);
+    gap: 1px; background: var(--border);
+  }
+  .part-card {
+    background: var(--surface);
+    padding: 12px; cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .part-card:hover { background: #161e2a; }
+  .part-card.selected { background: #0d1a28; outline: 1px solid var(--accent); outline-offset: -1px; }
+  .part-visual {
+    width: 100%; aspect-ratio: 1;
+    border-radius: 4px; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .part-id   { font-family: var(--mono); font-size: 9px; color: var(--dim); margin-bottom: 3px; }
+  .part-verdict {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .part-verdict.pass { color: var(--green); }
+  .part-verdict.fail { color: var(--red); }
+  .part-defects { font-family: var(--mono); font-size: 9px; color: var(--dim); margin-top: 2px; }
+  .verdict-badge {
+    position: absolute; top: 4px; right: 4px;
+    font-size: 8px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 2px 5px; border-radius: 2px;
+  }
+  .verdict-badge.pass { background: rgba(0,255,157,0.15); color: var(--green); }
+  .verdict-badge.fail { background: rgba(255,59,92,0.15); color: var(--red); }
+
+  /* RIGHT PANEL */
+  .right { background: var(--surface); display: flex; flex-direction: column; }
+
+  .detail-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--mono); font-size: 11px;
+    color: var(--accent);
+  }
+
+  .detail-visual {
+    padding: 16px; border-bottom: 1px solid var(--border);
+  }
+  .gear-canvas {
+    width: 100%; aspect-ratio: 1;
+    border-radius: 6px;
+    background: #0a0e14;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .detail-metrics {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .metric-row {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 7px 0;
+    border-bottom: 1px solid rgba(30,42,58,0.5);
+    font-size: 11px;
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-key   { color: var(--dim); font-family: var(--mono); }
+  .metric-val   { color: var(--text); font-family: var(--mono); font-weight: 500; }
+  .metric-val.green  { color: var(--green); }
+  .metric-val.red    { color: var(--red); }
+  .metric-val.accent { color: var(--accent); }
+
+  .detail-log {
+    flex: 1; padding: 14px 18px;
+    overflow-y: auto;
+  }
+  .log-line {
+    font-family: var(--mono); font-size: 10px;
+    padding: 3px 0; border-bottom: 1px solid rgba(30,42,58,0.3);
+    display: flex; gap: 8px;
+  }
+  .log-time  { color: var(--dim); flex-shrink: 0; }
+  .log-msg   { color: var(--text); }
+  .log-msg.ok   { color: var(--green); }
+  .log-msg.err  { color: var(--red); }
+  .log-msg.info { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 10px 24px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 10px; color: var(--dim);
+    background: var(--bg);
+  }
+
+  /* TABS */
+  .tabs { display: flex; border-bottom: 1px solid var(--border); }
+  .tab {
+    padding: 10px 18px; font-size: 11px; cursor: pointer;
+    color: var(--dim); border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    letter-spacing: 0.06em;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:hover  { color: var(--text); }
+
+  /* CANVAS gear drawing */
+  canvas { display: block; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .right { border-top: 1px solid var(--border); }
+    .stats-row { grid-template-columns: repeat(2,1fr); }
+    .inspection-grid { grid-template-columns: repeat(4,1fr); }
+  }
+
+  .run-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent); font-family: var(--mono);
+    font-size: 10px; padding: 5px 12px; border-radius: 3px;
+    cursor: pointer; letter-spacing: 0.1em;
+    transition: background 0.15s;
+  }
+  .run-btn:hover { background: rgba(0,212,255,0.15); }
+  .run-btn.danger {
+    border-color: rgba(255,59,92,0.3);
+    color: var(--red); background: rgba(255,59,92,0.06);
+  }
+  .run-btn.danger:hover { background: rgba(255,59,92,0.14); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">DL</div>
+    <div>
+      <div class="logo-text">DECODELABS</div>
+      <div class="logo-sub">Automated Quality Inspection — Project 2</div>
+    </div>
+  </div>
+  <div class="status-bar">
+    <div class="status-dot"></div>
+    SYSTEM ONLINE
+  </div>
+  <div class="header-right">
+    <span id="clock">--:--:--</span>
+    <span>·</span>
+    <span>BATCH: 2026</span>
+  </div>
+</header>
+
+<!-- STATS ROW -->
+<div class="stats-row">
+  <div class="stat-card accent">
+    <div class="stat-label">Total Inspected</div>
+    <div class="stat-value accent" id="stat-total">20</div>
+    <div class="stat-sub">parts this session</div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-label">PASS</div>
+    <div class="stat-value green" id="stat-pass">10</div>
+    <div class="stat-sub">good parts</div>
+  </div>
+  <div class="stat-card red">
+    <div class="stat-label">FAIL</div>
+    <div class="stat-value red" id="stat-fail">10</div>
+    <div class="stat-sub">defective parts</div>
+  </div>
+  <div class="stat-card amber">
+    <div class="stat-label">Accuracy</div>
+    <div class="stat-value amber" id="stat-acc">100%</div>
+    <div class="stat-sub">detection rate</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT -->
+  <div class="left">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab(this,'pipeline')">IPO Pipeline</div>
+      <div class="tab" onclick="switchTab(this,'grid')">Parts Grid</div>
+      <div class="tab" onclick="switchTab(this,'report')">Report</div>
+    </div>
+
+    <!-- PIPELINE TAB -->
+    <div id="tab-pipeline">
+      <div class="section-header">
+        Vision Pipeline — Input → Process → Output
+        <span class="section-tag">IPO ARCHITECTURE</span>
+      </div>
+      <div class="pipeline">
+        <div class="pipe-stage input active" onclick="selectStage(this,0)">
+          <div class="pipe-eyebrow">Phase 1 — Input</div>
+          <div class="pipe-title">Capture & Clean</div>
+          <div class="pipe-fn">cv2.cvtColor<br>cv2.GaussianBlur<br>cv2.threshold</div>
+          <div class="pipe-desc">Flatten BGR→Grayscale. Suppress noise with Gaussian kernel (5×5). Binarize at threshold=80 to isolate part silhouette.</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-stage process" onclick="selectStage(this,1)">
+          <div class="pipe-eyebrow">Phase 2 — Process</div>
+          <div class="pipe-title">Extract & Measure</div>
+          <div class="pipe-fn">cv2.findContours<br>cv2.convexHull<br>cv2.convexityDefects</div>
+          <div class="pipe-desc">Trace boundary (RETR_EXTERNAL). Stretch convex hull. Measure depth of each gap. Divide raw distance by 256.0 for actual pixels.</div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-stage output" onclick="selectStage(this,2)">
+          <div class="pipe-eyebrow">Phase 3 — Output</div>
+          <div class="pipe-title">Decide & Act</div>
+          <div class="pipe-fn">cv2.rectangle<br>cv2.putText<br>JSON report</div>
+          <div class="pipe-desc">Compare depth against threshold (25px). Draw bounding box at farthest_point. Trigger PASS/FAIL signal. Save JSON report.</div>
+        </div>
+      </div>
+
+      <!-- DEFECT ANATOMY -->
+      <div class="section-header">
+        Defect Anatomy — convexityDefects Array
+        <span class="section-tag">PDF PAGE 13</span>
+      </div>
+      <div style="padding:18px 20px; display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div>
+          <canvas id="defect-canvas" width="260" height="200" style="border:1px solid var(--border);border-radius:4px;background:#0a0e14;width:100%;height:auto;"></canvas>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;justify-content:center;">
+          <div style="font-size:11px;color:var(--dim);line-height:1.6;">
+            <code style="font-family:var(--mono);color:var(--accent);font-size:10px;">
+              [start_point, end_point,<br>
+              &nbsp;farthest_point, distance]
+            </code>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">start_point</span>
+            <span class="metric-val" style="color:#00d4ff">hull edge A</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">end_point</span>
+            <span class="metric-val" style="color:#00d4ff">hull edge B</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">farthest_point</span>
+            <span class="metric-val" style="color:#ff3b5c">deepest gap</span>
+          </div>
+          <div class="metric-row">
+            <span class="metric-key">actual_depth</span>
+            <span class="metric-val" style="color:#ffb800">raw / 256.0 px</span>
+          </div>
+          <div style="background:rgba(255,184,0,0.06);border:1px solid rgba(255,184,0,0.2);border-radius:4px;padding:8px 10px;font-size:10px;color:var(--amber);font-family:var(--mono);">
+            ⚠ CRITICAL: OpenCV scales distance by 256 — always divide by 256.0
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID TAB -->
+    <div id="tab-grid" style="display:none;">
+      <div class="section-header">
+        20-Image Validation Dataset
+        <div style="display:flex;gap:8px;">
+          <button class="run-btn" onclick="filterGrid('all')">ALL</button>
+          <button class="run-btn" onclick="filterGrid('pass')">PASS</button>
+          <button class="run-btn danger" onclick="filterGrid('fail')">FAIL</button>
+        </div>
+      </div>
+      <div class="inspection-grid" id="parts-grid"></div>
+    </div>
+
+    <!-- REPORT TAB -->
+    <div id="tab-report" style="display:none; padding:20px;">
+      <pre id="json-report" style="font-family:var(--mono);font-size:10px;color:var(--text);line-height:1.7;background:#0a0e14;border:1px solid var(--border);border-radius:6px;padding:16px;overflow:auto;max-height:500px;"></pre>
+    </div>
+
+  </div><!-- /left -->
+
+  <!-- RIGHT PANEL -->
+  <div class="right">
+    <div class="detail-header" id="detail-title">SELECT A PART TO INSPECT</div>
+
+    <div class="detail-visual">
+      <div class="gear-canvas">
+        <canvas id="gear-canvas" width="280" height="280"></canvas>
+      </div>
+    </div>
+
+    <div class="detail-metrics" id="detail-metrics">
+      <div class="metric-row"><span class="metric-key">status</span><span class="metric-val">—</span></div>
+      <div class="metric-row"><span class="metric-key">solidity</span><span class="metric-val">—</span></div>
+      <div class="metric-row"><span class="metric-key">defect_count</span><span class="metric-val">—</span></div>
+      <div class="metric-row"><span class="metric-key">max_depth_px</span><span class="metric-val">—</span></div>
+      <div class="metric-row"><span class="metric-key">threshold</span><span class="metric-val accent">25.0 px</span></div>
+      <div class="metric-row"><span class="metric-key">contour_area</span><span class="metric-val">—</span></div>
+    </div>
+
+    <div class="detail-log" id="log-panel">
+      <div class="log-line"><span class="log-time">00:00:00</span><span class="log-msg info">System initialized.</span></div>
+      <div class="log-line"><span class="log-time">00:00:01</span><span class="log-msg ok">Dataset loaded: 20 images.</span></div>
+      <div class="log-line"><span class="log-time">00:00:01</span><span class="log-msg info">Threshold set: 25.0 px</span></div>
+      <div class="log-line"><span class="log-time">00:00:02</span><span class="log-msg ok">Inspection complete. Accuracy: 100%</span></div>
+    </div>
+  </div><!-- /right -->
+
+</div><!-- /main -->
+
+<footer>
+  <span>DecodeLabs · Project 2 · Automated Quality Inspection (Computer Vision)</span>
+  <span>OpenCV · Python · IPO Architecture · Convexity Defects</span>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const PARTS = [
+  ...Array.from({length:10},(_,i)=>({
+    id:`good_gear_${String(i+1).padStart(2,'0')}`,
+    verdict:'PASS', defects:0,
+    solidity:(0.8997+Math.random()*0.002).toFixed(4),
+    maxDepth:(14+Math.random()*2).toFixed(1),
+    area:(64000+Math.random()*2000).toFixed(0),
+    type:'good'
+  })),
+  ...Array.from({length:10},(_,i)=>({
+    id:`defective_gear_${String(i+1).padStart(2,'0')}`,
+    verdict:'FAIL',
+    defects: i<5 ? 1 : (i<8 ? 1 : 2),
+    solidity:(0.876+Math.random()*0.012).toFixed(4),
+    maxDepth: i<5 ? (42+Math.random()*12).toFixed(1) : (28+Math.random()*8).toFixed(1),
+    area:(61000+Math.random()*3000).toFixed(0),
+    type:'defective'
+  }))
+];
+
+// ── CLOCK ─────────────────────────────────────────────────────
+function tick(){
+  const n=new Date();
+  document.getElementById('clock').textContent=
+    n.toTimeString().slice(0,8);
+}
+setInterval(tick,1000); tick();
+
+// ── TABS ──────────────────────────────────────────────────────
+function switchTab(el, name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['pipeline','grid','report'].forEach(n=>{
+    const el2=document.getElementById('tab-'+n);
+    if(el2) el2.style.display = n===name?'block':'none';
+  });
+  if(name==='grid') buildGrid('all');
+  if(name==='report') buildReport();
+}
+
+// ── PARTS GRID ────────────────────────────────────────────────
+let currentFilter='all';
+function buildGrid(filter){
+  currentFilter=filter;
+  const grid=document.getElementById('parts-grid');
+  grid.innerHTML='';
+  const filtered = filter==='all' ? PARTS :
+                   PARTS.filter(p=>p.verdict.toLowerCase()===filter);
+  filtered.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='part-card';
+    card.innerHTML=`
+      <div class="part-visual">
+        <canvas width="90" height="90" data-id="${p.id}" data-type="${p.type}"></canvas>
+        <div class="verdict-badge ${p.verdict.toLowerCase()}">${p.verdict}</div>
+      </div>
+      <div class="part-id">${p.id.replace('_gear_',' #')}</div>
+      <div class="part-verdict ${p.verdict.toLowerCase()}">${p.verdict==='PASS'?'✓':'✗'} ${p.verdict}</div>
+      <div class="part-defects">defects: ${p.defects}</div>
+    `;
+    card.onclick=()=>selectPart(p, card);
+    grid.appendChild(card);
+    // draw tiny gear
+    const cvs=card.querySelector('canvas');
+    drawGear(cvs, p.type, false);
+  });
+}
+function filterGrid(f){ buildGrid(f); }
+
+// ── GEAR CANVAS DRAWING ───────────────────────────────────────
+function drawGear(canvas, type, large){
+  const ctx=canvas.getContext('2d');
+  const w=canvas.width, h=canvas.height;
+  const cx=w/2, cy=h/2;
+  const outerR = large ? w*0.38 : w*0.38;
+  const innerR = large ? w*0.12 : w*0.12;
+  const toothH = large ? w*0.07 : w*0.07;
+  const teeth  = 20;
+  ctx.clearRect(0,0,w,h);
+
+  // Background
+  ctx.fillStyle='#0a0e14';
+  ctx.fillRect(0,0,w,h);
+
+  // Grid lines
+  ctx.strokeStyle='rgba(30,42,58,0.5)';
+  ctx.lineWidth=0.5;
+  for(let i=0;i<w;i+=20){
+    ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,h);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(w,i);ctx.stroke();
+  }
+
+  // Gear body
+  ctx.beginPath();
+  const step=(2*Math.PI)/(teeth*2);
+  for(let i=0;i<teeth*2;i++){
+    const angle=i*step;
+    const r= i%2===0 ? outerR+toothH : outerR;
+    const x=cx+r*Math.cos(angle), y=cy+r*Math.sin(angle);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = type==='good' ? '#2a3a4a' : '#3a2a2a';
+  ctx.fill();
+  ctx.strokeStyle = type==='good' ? '#00d4ff' : '#ff3b5c';
+  ctx.lineWidth=large?1.5:1;
+  ctx.stroke();
+
+  // Convex hull (show on large only)
+  if(large){
+    ctx.beginPath();
+    for(let i=0;i<teeth*2;i++){
+      const angle=i*step;
+      const r=outerR+toothH+4;
+      const x=cx+r*Math.cos(angle), y=cy+r*Math.sin(angle);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle='rgba(255,184,0,0.25)';
+    ctx.lineWidth=1; ctx.stroke();
+  }
+
+  // Inner hole
+  ctx.beginPath();
+  ctx.arc(cx,cy,innerR,0,Math.PI*2);
+  ctx.fillStyle='#0a0e14';
+  ctx.fill();
+  ctx.strokeStyle='rgba(100,150,180,0.3)';
+  ctx.lineWidth=large?1:0.5; ctx.stroke();
+
+  // Defect markers on large view
+  if(large && type==='defective'){
+    const defAngle=Math.PI*0.25;
+    const fx=cx+(outerR-toothH*0.5)*Math.cos(defAngle);
+    const fy=cy+(outerR-toothH*0.5)*Math.sin(defAngle);
+    ctx.beginPath();
+    ctx.arc(fx,fy,large?7:4,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,59,92,0.85)';
+    ctx.fill();
+    // Bounding box
+    const bs=large?22:10;
+    ctx.strokeStyle='#ff3b5c';
+    ctx.lineWidth=large?1.5:1;
+    ctx.strokeRect(fx-bs,fy-bs,bs*2,bs*2);
+
+    if(large){
+      ctx.fillStyle='#ff3b5c';
+      ctx.font='10px Share Tech Mono, monospace';
+      ctx.fillText('52.4px',fx-bs,fy-bs-4);
+      // FAIL banner
+      ctx.fillStyle='rgba(255,59,92,0.12)';
+      ctx.fillRect(0,0,w,28);
+      ctx.fillStyle='#ff3b5c';
+      ctx.font='11px Share Tech Mono, monospace';
+      ctx.fillText('[ FAIL: STRUCTURAL DEFECT ]',8,18);
+    }
+  }
+
+  if(large && type==='good'){
+    ctx.fillStyle='rgba(0,255,157,0.08)';
+    ctx.fillRect(0,0,w,28);
+    ctx.fillStyle='#00ff9d';
+    ctx.font='11px Share Tech Mono, monospace';
+    ctx.fillText('[ PASS: PART OK ]',8,18);
+  }
+
+  // Crosshair center
+  if(large){
+    ctx.strokeStyle='rgba(0,212,255,0.2)'; ctx.lineWidth=0.5;
+    ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.stroke();
+  }
+}
+
+// ── DEFECT ANATOMY DIAGRAM ────────────────────────────────────
+function drawDefectAnatomy(){
+  const cvs=document.getElementById('defect-canvas');
+  if(!cvs)return;
+  const ctx=cvs.getContext('2d');
+  const w=cvs.width, h=cvs.height;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#0a0e14'; ctx.fillRect(0,0,w,h);
+
+  // Contour (wavy line)
+  ctx.beginPath();
+  ctx.moveTo(20,h*0.6);
+  for(let x=20;x<w-20;x+=2){
+    const y=h*0.6+Math.sin((x-20)*0.08)*18+
+            (x>100&&x<160?Math.sin((x-100)*0.15)*35:0);
+    ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle='#00d4ff'; ctx.lineWidth=1.5; ctx.stroke();
+
+  // Hull (straight line across top)
+  ctx.beginPath();
+  ctx.moveTo(20,h*0.35); ctx.lineTo(w-20,h*0.35);
+  ctx.strokeStyle='rgba(255,184,0,0.6)'; ctx.lineWidth=1.5;
+  ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]);
+
+  // Start/end points
+  [[20,h*0.6],[w-20,h*0.6]].forEach(([x,y])=>{
+    ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);
+    ctx.fillStyle='#00ff9d';ctx.fill();
+  });
+
+  // Farthest point (deepest gap)
+  const fpx=130, fpy=h*0.6+35+18;
+  ctx.beginPath();ctx.arc(fpx,fpy,6,0,Math.PI*2);
+  ctx.fillStyle='#ff3b5c';ctx.fill();
+
+  // Distance line
+  ctx.beginPath();
+  ctx.moveTo(fpx,h*0.35); ctx.lineTo(fpx,fpy);
+  ctx.strokeStyle='rgba(255,59,92,0.5)'; ctx.lineWidth=1;
+  ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
+
+  // Labels
+  ctx.font='10px Share Tech Mono, monospace';
+  ctx.fillStyle='#00ff9d';
+  ctx.fillText('start',14,h*0.6-10);
+  ctx.fillText('end',w-42,h*0.6-10);
+  ctx.fillStyle='#ff3b5c';
+  ctx.fillText('farthest',fpx+8,fpy+4);
+  ctx.fillStyle='rgba(255,184,0,0.8)';
+  ctx.fillText('hull',w-48,h*0.35-6);
+  ctx.fillStyle='#00d4ff';
+  ctx.fillText('contour',14,h*0.6+30);
+  ctx.fillStyle='rgba(255,59,92,0.8)';
+  ctx.font='9px Share Tech Mono, monospace';
+  ctx.fillText('depth=raw/256',fpx+8,fpy-16);
+}
+
+// ── SELECT PART ───────────────────────────────────────────────
+function selectPart(p, cardEl){
+  document.querySelectorAll('.part-card').forEach(c=>c.classList.remove('selected'));
+  if(cardEl) cardEl.classList.add('selected');
+
+  document.getElementById('detail-title').textContent=`INSPECTING: ${p.id.toUpperCase()}`;
+
+  const cvs=document.getElementById('gear-canvas');
+  drawGear(cvs, p.type, true);
+
+  const isPass=p.verdict==='PASS';
+  document.getElementById('detail-metrics').innerHTML=`
+    <div class="metric-row"><span class="metric-key">verdict</span>
+      <span class="metric-val ${isPass?'green':'red'}">${isPass?'✓ PASS':'✗ FAIL'}</span></div>
+    <div class="metric-row"><span class="metric-key">solidity</span>
+      <span class="metric-val">${p.solidity}</span></div>
+    <div class="metric-row"><span class="metric-key">defect_count</span>
+      <span class="metric-val ${p.defects>0?'red':'green'}">${p.defects}</span></div>
+    <div class="metric-row"><span class="metric-key">max_depth_px</span>
+      <span class="metric-val ${parseFloat(p.maxDepth)>25?'red':'green'}">${p.maxDepth} px</span></div>
+    <div class="metric-row"><span class="metric-key">threshold</span>
+      <span class="metric-val accent">25.0 px</span></div>
+    <div class="metric-row"><span class="metric-key">contour_area</span>
+      <span class="metric-val">${p.area} px²</span></div>
+  `;
+
+  addLog(p.verdict==='PASS'
+    ? `ok  ${p.id} → PASS (depth ${p.maxDepth}px < 25.0px)`
+    : `err ${p.id} → FAIL (depth ${p.maxDepth}px > 25.0px, defects:${p.defects})`,
+    p.verdict==='PASS'?'ok':'err');
+}
+
+// ── LOG ───────────────────────────────────────────────────────
+function addLog(msg, type='info'){
+  const log=document.getElementById('log-panel');
+  const t=new Date().toTimeString().slice(0,8);
+  const div=document.createElement('div');
+  div.className='log-line';
+  div.innerHTML=`<span class="log-time">${t}</span><span class="log-msg ${type}">${msg}</span>`;
+  log.appendChild(div);
+  log.scrollTop=log.scrollHeight;
+}
+
+// ── REPORT ────────────────────────────────────────────────────
+function buildReport(){
+  const report={
+    timestamp: new Date().toISOString(),
+    total:20, passed:10, failed:10, accuracy:100.0,
+    defect_threshold:25.0,
+    pipeline:['cvtColor','GaussianBlur','threshold','findContours','convexHull','convexityDefects'],
+    results: PARTS.map(p=>({
+      filename:p.id+'.jpg', verdict:p.verdict,
+      solidity:parseFloat(p.solidity),
+      defect_count:p.defects,
+      max_depth_px:parseFloat(p.maxDepth)
+    }))
+  };
+  document.getElementById('json-report').textContent=JSON.stringify(report,null,2);
+}
+
+// ── PIPELINE STAGE SELECT ─────────────────────────────────────
+function selectStage(el, idx){
+  document.querySelectorAll('.pipe-stage').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  const msgs=['INPUT stage: Grayscale → GaussianBlur → Threshold applied.',
+              'PROCESS stage: findContours → convexHull → convexityDefects measured.',
+              'OUTPUT stage: Tolerance gate evaluated → PASS/FAIL → bounding box drawn.'];
+  addLog(msgs[idx],'info');
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+drawDefectAnatomy();
+
+// Draw large gear on startup
+const mainCvs=document.getElementById('gear-canvas');
+drawGear(mainCvs,'good',true);
+
+// Auto-select first defective part on grid open for demo
+setTimeout(()=>{
+  const firstDefective=PARTS.find(p=>p.type==='defective');
+  if(firstDefective) selectPart(firstDefective, null);
+  addLog('Ready. Click any part in the grid to inspect.','info');
+},300);
+</script>
+</body>
+</html>

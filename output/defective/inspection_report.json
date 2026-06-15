@@ -1,0 +1,215 @@
+{
+  "timestamp": "2026-06-13T10:19:21.715373",
+  "total": 10,
+  "passed": 0,
+  "failed": 10,
+  "accuracy": 0.0,
+  "threshold": 25.0,
+  "results": [
+    {
+      "filename": "defective_gear_01.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8878,
+      "defect_count": 1,
+      "defects": [
+        {
+          "farthest_point": [
+            255,
+            275
+          ],
+          "depth_px": 52.41
+        }
+      ],
+      "contour_area": 64390.5,
+      "annotated_path": "output/defective/result_defective_gear_01.jpg"
+    },
+    {
+      "filename": "defective_gear_02.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8828,
+      "defect_count": 1,
+      "defects": [
+        {
+          "farthest_point": [
+            122,
+            255
+          ],
+          "depth_px": 43.84
+        }
+      ],
+      "contour_area": 64037.5,
+      "annotated_path": "output/defective/result_defective_gear_02.jpg"
+    },
+    {
+      "filename": "defective_gear_03.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8876,
+      "defect_count": 1,
+      "defects": [
+        {
+          "farthest_point": [
+            290,
+            229
+          ],
+          "depth_px": 53.28
+        }
+      ],
+      "contour_area": 66300.0,
+      "annotated_path": "output/defective/result_defective_gear_03.jpg"
+    },
+    {
+      "filename": "defective_gear_04.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.881,
+      "defect_count": 1,
+      "defects": [
+        {
+          "farthest_point": [
+            170,
+            291
+          ],
+          "depth_px": 45.25
+        }
+      ],
+      "contour_area": 65757.0,
+      "annotated_path": "output/defective/result_defective_gear_04.jpg"
+    },
+    {
+      "filename": "defective_gear_05.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8815,
+      "defect_count": 1,
+      "defects": [
+        {
+          "farthest_point": [
+            111,
+            171
+          ],
+          "depth_px": 45.28
+        }
+      ],
+      "contour_area": 63062.5,
+      "annotated_path": "output/defective/result_defective_gear_05.jpg"
+    },
+    {
+      "filename": "defective_gear_06.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8844,
+      "defect_count": 2,
+      "defects": [
+        {
+          "farthest_point": [
+            123,
+            275
+          ],
+          "depth_px": 45.25
+        },
+        {
+          "farthest_point": [
+            274,
+            275
+          ],
+          "depth_px": 46.67
+        }
+      ],
+      "contour_area": 65404.0,
+      "annotated_path": "output/defective/result_defective_gear_06.jpg"
+    },
+    {
+      "filename": "defective_gear_07.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8919,
+      "defect_count": 1,
+      "defects": [
+        {
+          "farthest_point": [
+            199,
+            304
+          ],
+          "depth_px": 44.0
+        }
+      ],
+      "contour_area": 66639.0,
+      "annotated_path": "output/defective/result_defective_gear_07.jpg"
+    },
+    {
+      "filename": "defective_gear_08.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8838,
+      "defect_count": 2,
+      "defects": [
+        {
+          "farthest_point": [
+            199,
+            92
+          ],
+          "depth_px": 42.0
+        },
+        {
+          "farthest_point": [
+            95,
+            161
+          ],
+          "depth_px": 44.62
+        }
+      ],
+      "contour_area": 66943.0,
+      "annotated_path": "output/defective/result_defective_gear_08.jpg"
+    },
+    {
+      "filename": "defective_gear_09.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8797,
+      "defect_count": 2,
+      "defects": [
+        {
+          "farthest_point": [
+            254,
+            293
+          ],
+          "depth_px": 43.7
+        },
+        {
+          "farthest_point": [
+            275,
+            255
+          ],
+          "depth_px": 52.41
+        }
+      ],
+      "contour_area": 63806.0,
+      "annotated_path": "output/defective/result_defective_gear_09.jpg"
+    },
+    {
+      "filename": "defective_gear_10.jpg",
+      "verdict": "FAIL",
+      "solidity": 0.8762,
+      "defect_count": 3,
+      "defects": [
+        {
+          "farthest_point": [
+            110,
+            170
+          ],
+          "depth_px": 43.59
+        },
+        {
+          "farthest_point": [
+            105,
+            199
+          ],
+          "depth_px": 40.0
+        },
+        {
+          "farthest_point": [
+            110,
+            229
+          ],
+          "depth_px": 43.59
+        }
+      ],
+      "contour_area": 62765.0,
+      "annotated_path": "output/defective/result_defective_gear_10.jpg"
+    }
+  ]
+}
